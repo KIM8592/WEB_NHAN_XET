@@ -1,0 +1,60 @@
+body { font-family: Arial, sans-serif; margin:0; background:#f4f7f6; display:flex; justify-content:center; }
+.container { max-width:1500px; width:100%; margin:20px; background:white; padding:25px; border-radius:8px; box-shadow:0 4px 6px rgba(0,0,0,0.1); }
+.main-content { display:grid; grid-template-columns:350px 1fr; gap:20px; }
+.control-panel { padding:15px; border:1px solid #ddd; border-radius:4px; background:#e9ecef; }
+.form-group { margin-bottom:15px; }
+label { display:block; margin-bottom:5px; font-weight:bold; }
+input[type="text"], input[type="file"], select, textarea { width:100%; padding:6px; border:1px solid #ccc; border-radius:4px; box-sizing:border-box; }
+button { cursor:pointer; border:none; border-radius:4px; padding:6px 10px; margin-top:5px; color:white; }
+.save-key-btn { background:#007bff; width:100%; }
+.sample-btn { background:#28a745; width:100%; margin-top:5px; }
+.review-button { background:#28a745; width:100%; padding:10px; font-size:16px; margin-top:10px; }
+.export-btn { background:green; width:100%; padding:8px; margin-top:10px; }
+.table-actions button { margin-right:5px; padding:6px; border-radius:4px; color:white; }
+.add-btn { background:#008cba; }
+.del-btn { background:#f44336; }
+
+.message-box { padding:10px; margin-top:15px; border-radius:4px; }
+.warning { background:#fff3cd; color:#856404; border:1px solid #ffeeba; }
+.success { background:#d4edda; color:#155724; border:1px solid #c3e6cb; }
+.error { background:#f8d7da; color:#721c24; border:1px solid #f5c6cb; }
+
+.table-container { height:60vh; overflow:auto; border:1px solid #ddd; border-radius:4px; background:white; }
+.editable-table { width:100%; border-collapse:collapse; font-size:13px; }
+.editable-table th, .editable-table td { border:1px solid #ddd; padding:4px; text-align:left; }
+.editable-table th { background:#f2f2f2; position:sticky; top:0; }
+.editable-table tr:nth-child(odd) { background:#f9f9f9; }
+.editable-table input { width:100%; border:none; background:transparent; padding:4px; }
+.editable-table th:nth-child(1), .editable-table td:nth-child(1) { width:40px; font-size:12px; text-align:center; }
+.editable-table th:nth-child(2), .editable-table td:nth-child(2) { width:200px; font-size:12px; text-align:center; }
+.editable-table th:nth-child(3), .editable-table td:nth-child(3) { width:70px; font-size:12px; text-align:center; }
+.editable-table th:nth-child(4), .editable-table td:nth-child(4) { width:500px; font-size:12px; text-align:center; }
+.progress-bar { width:100%; background:#f3f3f3; border-radius:5px; margin-top:10px; }
+.progress { height:20px; background:#007bff; border-radius:5px; text-align:center; color:white; line-height:20px; transition:width 0.4s ease; }
+
+.author-banner {
+    width: calc(100 - 50px); /* trừ padding của container */
+    height: 1cm;
+    line-height: 1cm;
+    background-color: #fff176;
+    color: #0d47a1;
+    font-size: 16px;
+    font-weight: bold;
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+    margin: 0 auto 5px auto; /* căn phải và cách nội dung dưới 10px */
+}
+
+#chatbot-container { position:fixed; bottom:20px; right:20px; width:300px; z-index:1000; }
+#chat-button { width:60px; height:60px; border-radius:50%; background:#f44336; color:white; font-size:24px; position:absolute; bottom:0; right:0; }
+#chat-window { display:flex; flex-direction:column; height:400px; background:white; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,0.3); overflow:hidden; position:relative; }
+#chat-header { background:#f44336; color:white; padding:10px; text-align:center; font-weight:bold; }
+#chat-messages { flex-grow:1; padding:10px; overflow-y:auto; background:#fafafa; }
+.message { margin-bottom:6px; padding:6px; border-radius:5px; max-width:80%; }
+.user-message { background:#007bff; color:white; align-self:flex-end; }
+.ai-message { background:#e0e0e0; color:#333; align-self:flex-start; }
+#chat-input-container { display:flex; border-top:1px solid #ccc; padding:6px; }
+#chat-input { flex-grow:1; padding:6px; border:1px solid #ccc; border-radius:4px; }
+#chat-send-btn { background:#f44336; color:white; padding:6px 10px; border-radius:4px; cursor:pointer; }
+.hidden { display:none !important; }

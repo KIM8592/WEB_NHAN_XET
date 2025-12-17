@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>AI Nhận Xét & Chatbot</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body onload="loadInitialData()">
+
+<div class="container">
+	<div class="author-banner">🤖Tác giả:  *TRẦN TRỌNG KIM*    *Điện thoại: 0964567806*    *Đơn vị: TRƯỜNG TIỂU HỌC KHÁNH BÌNH, TỈNH AN GIANG*   *Rất mong nhận được sự góp ý quý Thầy/Cô*🤖</div>
+    <h1>🤖 AI Nhận Xét & Chatbot</h1>
+
+    <div id="message_area" class="message-box warning">
+        Nhập API Key Gemini trước khi sử dụng.
+    </div>
+
+    <div class="main-content">
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <h2>⚙️ Cấu Hình Nhận Xét</h2>
+
+            <div class="form-group">
+                <label>🔑 Gemini API Key:</label>
+                <input type="text" id="gemini_api_key" placeholder="Điền API Key Gemini">
+                <button onclick="saveGeminiKey()" class="save-key-btn">💾 Lưu Key Gemini</button>
+            </div>
+
+            <div class="form-group">
+                <label>🔑 Roboki API Key:</label>
+                <input type="text" id="roboki_api_key" placeholder="Điền API Key Roboki">
+                <button onclick="saveRobokiKey()" class="save-key-btn">💾 Lưu Key Roboki</button>
+            </div>
+
+            <hr>
+
+            <div class="form-group">
+                <label>📁 Tải File Excel Lên:</label>
+                <input type="file" id="excel_file_input" accept=".xlsx,.xls" onchange="handleFileUpload()">
+                <button onclick="downloadSample()" class="sample-btn">📄 Tải File Mẫu</button>
+            </div>
+
+            <div class="form-group">
+                <label>🎯 Chọn Cột Mức Đạt:</label>
+                <select id="column_name"></select>
+            </div>
+
+            <div class="form-group">
+                <label>📝 Prompt Nhận Xét:</label>
+                <textarea id="prompt" rows="5" placeholder="Viết nhận xét dựa trên mức đạt"></textarea>
+            </div>
+
+            <button onclick="startReview()" id="review_btn" class="review-button" disabled>✨ Bắt Đầu Nhận Xét AI</button>
+
+            <div id="progress_area" style="display:none;">
+                <p>Tiến trình: <span id="progress_status">0/0</span></p>
+                <div class="progress-bar"><div id="progress_bar_fill" class="progress"></div></div>
+            </div>
+
+            <button onclick="exportExcel()" id="export_btn" disabled class="export-btn">⬇️ Xuất File Excel</button>
+        </div>
+
+        <!-- Data Table -->
+        <div class="data-view">
+            <div class="table-actions">
+                <button onclick="addRow()" class="add-btn">➕ Thêm dòng</button>
+                <button onclick="deleteLastRow()" class="del-btn">➖ Xóa dòng cuối</button>
+            </div>
+            <div id="data_preview" class="table-container"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Chatbot -->
+<div id="chatbot-container">
+    <div id="chat-window" class="hidden">
+        <div id="chat-header">Trợ lý Ảo AI</div>
+        <div id="chat-messages">
+            <div class="message ai-message">Chào bạn! Tôi là trợ lý AI.</div>
+        </div>
+        <div id="chat-input-container">
+            <input type="text" id="chat-input" placeholder="Nhập tin nhắn..." onkeydown="if(event.key==='Enter') sendChatMessage()">
+            <button id="chat-send-btn" onclick="sendChatMessage()">Gửi</button>
+        </div>
+    </div>
+    <button id="chat-button" onclick="toggleChatWindow()">💬</button>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
